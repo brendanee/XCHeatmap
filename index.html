@@ -51,27 +51,25 @@ const DATA = [
 
 const MAP = new LeafletMap('map').setView([47.2081, -122.5429], 15);
 
-const Stadia_AlidadeSmooth = new TileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}{r}.{ext}', {
-	minZoom: 0,
+const CartoDB_PositronNoLabels = new TileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?key={apikey}', {
+	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
 	maxZoom: 20,
-	attribution: '&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-	ext: 'png'
+	apikey: 'cb1_5sgc_1_4d4a001e1e2ef4b6e1b81315'
 });
-const Stadia_AlidadeSmoothDark = new TileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.{ext}', {
-	minZoom: 0,
+const CartoDB_DarkMatterNoLabels = new TileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png?key={apikey}', {
+	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
 	maxZoom: 20,
-	attribution: '&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-	ext: 'png'
-}).addTo(MAP);
+	apikey: 'cb1_5sgc_1_4d4a001e1e2ef4b6e1b81315'
+});
 
-const layerControl = new LayersControl({"Dark Mode": Stadia_AlidadeSmoothDark, "Light Mode": Stadia_AlidadeSmooth}).addTo(MAP);
+const layerControl = new LayersControl({"Dark Mode": CartoDB_PositronNoLabels, "Light Mode": CartoDB_DarkMatterNoLabels}).addTo(MAP);
 
 const heat = new HeatLayer(DATA, {radius: 9, blur: 15, gradient: {0.2: '#1f93ff', 0.5: '#0026ff', 0.75: '#ac1cff', 0.8: '#ec1cff', 0.85: '#ff1cce'}}).addTo(MAP);
 
 if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-  Stadia_AlidadeSmoothDark.addTo(MAP);
+  CartoDB_DarkMatterNoLabels.addTo(MAP);
 } else {
-  Stadia_AlidadeSmooth.addTo(MAP);
+  CartoDB_PositronNoLabels.addTo(MAP);
 }
 </script>
 <style>
