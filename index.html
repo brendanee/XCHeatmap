@@ -62,7 +62,7 @@ const CartoDB_DarkMatterNoLabels = new TileLayer('https://{s}.basemaps.cartocdn.
 	apikey: 'cb1_5sgc_1_4d4a001e1e2ef4b6e1b81315'
 });
 
-const layerControl = new LayersControl({"Dark Mode": CartoDB_PositronNoLabels, "Light Mode": CartoDB_DarkMatterNoLabels}).addTo(MAP);
+const layerControl = new LayersControl({"Light Mode": CartoDB_PositronNoLabels, "Dark Mode": CartoDB_DarkMatterNoLabels}).addTo(MAP);
 
 const heat = new HeatLayer(DATA, {radius: 9, blur: 15, gradient: {0.2: '#1f93ff', 0.5: '#0026ff', 0.75: '#ac1cff', 0.8: '#ec1cff', 0.85: '#ff1cce'}}).addTo(MAP);
 
@@ -72,7 +72,5 @@ if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
   CartoDB_PositronNoLabels.addTo(MAP);
 }
 </script>
-<style>
-</style>
 </body>
 </html>
